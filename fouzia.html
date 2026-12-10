@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Fouzia</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background-color: #FFDAB9;
+        font-family: Arial, Helvetica, sans-serif;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    .loader {
+        position: fixed;
+        left: 0; top: 0;
+        width: 100%; height: 100%;
+        z-index: 999;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .loader button {
+        width: 280px;
+        height: 100px;
+        font-size: 42px;
+        text-transform: uppercase;
+        border: none;
+        border-radius: .3em;
+        cursor: pointer;
+        color: rgb(120, 50, 5);
+        text-shadow: 0 2px 2px rgba(250, 227, 133, 1);
+        background-image: linear-gradient(160deg, #a54e07, #b47e11, #fef1a2, #bc881b, #a54e07);
+        border: 1px solid #a55d07;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, .16), 0 3px 6px rgba(110, 80, 20, .4),
+            inset 0 -2px 5px 1px rgba(139, 66, 8, 1),
+            inset 0 -1px 1px 3px rgba(250, 227, 133, 1);
+        transition: all .2s ease-in-out;
+    }
+
+    .loader button:hover { transform: scale(1.05); }
+
+    .main { display: none; text-align: center; padding: 40px 16px 80px; position: relative; z-index: 2; }
+
+    #confetti {
+        position: fixed;
+        left: 0; top: 0;
+        height: 100%; width: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .banner { font-size: 52px; line-height: 1.2; margin-bottom: 10px; }
+
+    .area {
+        text-align: center;
+        font-size: 64px;
+        color: #C4515C;
+        letter-spacing: -2px;
+        font-weight: 700;
+        text-transform: uppercase;
+        animation: spin 2s ease-out infinite;
+        text-shadow: 0px 0px 5px #fff, 0px 0px 7px #fff;
+        margin: 10px 0 20px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotateZ(0); }
+        25% { transform: rotateZ(4deg); }
+        50% { transform: rotateZ(0deg); }
+        75% { transform: rotateZ(-4deg); }
+    }
+
+    .type-wrap { font-size: 26px; color: #C4515C; min-height: 40px; font-weight: 600; }
+
+    .typed-cursor {
+        display: inline-block;
+        width: 3px;
+        background: #C4515C;
+        animation: blink 0.7s infinite;
+        margin-left: 2px;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .cake { font-size: 90px; margin: 30px 0 10px; }
+
+    .card {
+        max-width: 640px;
+        margin: 30px auto 0;
+        background: #fff;
+        border-radius: 20px;
+        padding: 30px 28px;
+        box-shadow: 0 8px 30px rgba(196, 81, 92, .25);
+        text-align: left;
+    }
+
+    .card h2 { color: #C4515C; font-size: 26px; margin-bottom: 14px; text-align: center; }
+
+    .card p { color: #5a3a3a; font-size: 18px; line-height: 1.7; margin-bottom: 12px; }
+
+    .card .from { text-align: right; font-weight: 700; color: #C4515C; margin-top: 18px; }
+
+    .balloon {
+        position: fixed;
+        bottom: -140px;
+        font-size: 64px;
+        z-index: 1;
+        opacity: .85;
+        animation: floatUp 9s ease-in infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-55vh) rotate(4deg); }
+        100% { transform: translateY(-110vh) rotate(-4deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+        .area { font-size: 40px; }
+        .banner { font-size: 36px; }
+        .type-wrap { font-size: 20px; }
+        .card p { font-size: 16px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <button id="play">Start</button>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<span class="balloon" style="left: 6%; animation-delay: 0s;">&#127880;</span>
+<span class="balloon" style="left: 22%; animation-delay: 2s;">&#127881;</span>
+<span class="balloon" style="left: 72%; animation-delay: 1s;">&#127880;</span>
+<span class="balloon" style="left: 88%; animation-delay: 3s;">&#127881;</span>
+
+<div class="main" id="main">
+    <div class="banner">&#127881; &#127874; &#127881;</div>
+
+    <div id="name" class="area">LOKHI BON FOUZIA</div>
+
+    <div class="type-wrap">
+        <span id="typed"></span><span class="typed-cursor">&nbsp;</span>
+    </div>
+
+    <div class="cake">&#127874;</div>
+
+    <div class="card">
+        <h2>Amar Lokhi Bon Fouzia</h2>
+        <p>Amr lokkhi bol fouzia ,,, amr jibon a jedin theke aschos tui onk help korsos ja bolar bahire Ami asole kokon o vabi nai amr networking course a toke pabo amr jibon a ar aste aste amder Somporko hoyese vai bon ar moto .....tor bd r wish korte pari nai aita r jono sorry re amke maf kore dis next year ar vul hobe naa Ami sotti sorry re ......tor biye hoye jabe tui o Baki der moto por hoye jabi amr theke dure chole jabi .....but Ami toke kokon o dur korte chai naaa always amr bon hoye thakis re Ami chai amr bon hoyei thak tui tor biye te onk enjoy korbo asha kori Baki ta Allah jane tor jono onk Dua kori re tor jibon khub valo katuk</p>
+        <p>Happy birthday amr lokhi bon ta &#10084;&#65039;&#10084;&#65039;&#10084;&#65039;&#128151;&#128151;&#128150;&#128150;&#128150;&#128150;&#128150;&#128150;&#128150;&#128151;&#128151;&#128151;&#128524;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#129395;&#128521;&#128151;&#128150;&#128150;&#128150;&#128150;. Amr lokkhi pahki bon amr cute bon........&#128521;&#128521;&#128150;&#129395;&#129395;&#128150;&#129395;&#128150;&#129395;&#128150;&#129395;&#129395;&#128151;&#129395;&#128150;&#129395;&#128150;&#128150;&#129395;&#128524;&#128524;&#128151;&#128524;&#128151;&#128151;&#128524;&#128524;&#128151;&#128524;&#128151;&#128151;&#128524;</p>
+        <p class="from">&mdash; Tomar bhai, Rohit</p>
+    </div>
+</div>
+
+<script>
+    var lines = [
+        "Happy Birthday FOUZIA",
+        "Have a wonderful day",
+        "Always khub valo thakis aitai chai ami",
+        "Tumi amar lokhi bon",
+        "Tomar jibon-ta hok khushite bhora",
+        "Allah tomake sob somoy valo rakhuk"
+    ];
+
+    var typedEl = document.getElementById("typed");
+    var lineIndex = 0;
+    var charIndex = 0;
+    var deleting = false;
+
+    function typeLoop() {
+        var current = lines[lineIndex];
+        if (!deleting) {
+            charIndex++;
+            typedEl.textContent = current.slice(0, charIndex);
+            if (charIndex === current.length) {
+                deleting = true;
+                setTimeout(typeLoop, 1600);
+                return;
+            }
+            setTimeout(typeLoop, 55);
+        } else {
+            charIndex--;
+            typedEl.textContent = current.slice(0, charIndex);
+            if (charIndex === 0) {
+                deleting = false;
+                lineIndex = (lineIndex + 1) % lines.length;
+            }
+            setTimeout(typeLoop, 20);
+        }
+    }
+
+    var canvas = document.getElementById("confetti");
+    var ctx = canvas.getContext("2d");
+    var pieces = [];
+    var colors = ["#C4515C", "#FFD700", "#FF69B4", "#7ED957", "#5DADE2", "#FF8C42"];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function makePiece() {
+        return {
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 60,
+            w: 6 + Math.random() * 8,
+            h: 8 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speed: 1 + Math.random() * 2.5,
+            sway: Math.random() * 2,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.15
+        };
+    }
+
+    for (var i = 0; i < 90; i++) {
+        var p = makePiece();
+        p.y = Math.random() * canvas.height;
+        pieces.push(p);
+    }
+
+    function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < pieces.length; i++) {
+            var p = pieces[i];
+            p.y += p.speed;
+            p.x += Math.sin(p.angle) * p.sway;
+            p.angle += p.spin;
+            if (p.y > canvas.height + 20) {
+                pieces[i] = makePiece();
+            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+        }
+        requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+
+    document.getElementById("play").addEventListener("click", function () {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("main").style.display = "block";
+        typeLoop();
+    });
+</script>
+
+</body>
+</html>
